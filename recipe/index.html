@@ -1,0 +1,103 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8">
+<meta property="og:site_name" content="Fizzy">
+<meta property="og:title" content="A Fizzy recipe for you">
+<meta property="og:description" content="Tap to open it in Fizzy, or view the recipe here.">
+<meta property="og:image" content="https://studio-echo.github.io/og.png">
+<meta property="og:image:width" content="1200"><meta property="og:image:height" content="630">
+<meta property="og:url" content="https://studio-echo.github.io/recipe/">
+<meta property="og:type" content="website">
+<link rel="icon" href="/icon.png"><link rel="apple-touch-icon" href="/icon.png">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="referrer" content="no-referrer">
+<title>Fizzy recipe</title>
+<style>
+:root{--bg:#FAF5EF;--card:#FFFFFF;--text:#2A180A;--muted:#70707A;--amber:#F0791F;--kom:#E0607E;--kef:#3E8ED0}
+@media (prefers-color-scheme:dark){:root{--bg:#1E0F06;--card:#422B19;--text:#F5E1CC;--muted:#B6A290;--amber:#FF9040}}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--text);font:17px/1.5 -apple-system,BlinkMacSystemFont,"Helvetica Neue",Arial,sans-serif;-webkit-text-size-adjust:100%}
+main{max-width:640px;margin:0 auto;padding:32px 16px 64px}
+.brand{display:flex;align-items:center;gap:8px;font-weight:700;color:var(--amber);text-decoration:none;font-size:20px;margin-bottom:24px}
+.card{background:var(--card);border-radius:16px;padding:20px;margin:16px 0;box-shadow:0 2px 12px rgba(0,0,0,.06)}
+h1{font-size:30px;line-height:1.2;margin:8px 0}
+h2{font-size:20px;margin:28px 0 8px}
+h3{font-size:17px;margin:20px 0 6px}
+.muted{color:var(--muted)}
+.badge{display:inline-block;font-size:12px;font-weight:700;padding:3px 8px;border-radius:8px;color:#fff;background:var(--amber)}
+.badge.kom{background:var(--kom)} .badge.kef{background:var(--kef)}
+.tags span{display:inline-block;font-size:13px;padding:3px 10px;border-radius:12px;border:1px solid var(--muted);color:var(--muted);margin:4px 4px 0 0}
+table{width:100%;border-collapse:collapse} td{padding:8px 0;border-bottom:1px solid rgba(128,128,128,.2)} td.r{text-align:right;font-variant-numeric:tabular-nums;color:var(--amber);font-weight:600;white-space:nowrap;padding-left:12px}
+tr:last-child td{border-bottom:none}
+a{color:var(--amber)}
+.btn{display:block;text-align:center;background:var(--amber);color:#fff;text-decoration:none;font-weight:700;padding:14px;border-radius:999px;margin-top:12px}
+hr{border:none;border-top:1px solid rgba(128,128,128,.25);margin:24px 0}
+footer{margin-top:40px;font-size:14px;color:var(--muted);text-align:center}
+</style></head>
+<body><main>
+<a class="brand" href="/"><svg width="22" height="22" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2.5c-.4 0-.7.2-.9.5C9.4 5.4 5 11.2 5 15a7 7 0 0 0 14 0c0-3.8-4.4-9.6-6.1-12-.2-.3-.5-.5-.9-.5z"/></svg> Fizzy</a>
+<div id="recipe"><div class="card"><p class="muted">Loading recipe...</p></div></div>
+<footer>Fizzy, temperature-aware timing for kombucha and water kefir. <a href="/privacy/">Privacy Policy</a></footer>
+</main>
+<script>
+(async function () {
+  const root = document.getElementById('recipe');
+  const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+  function fail() { root.innerHTML = '<div class="card"><h1>Recipe not found</h1><p class="muted">This link looks incomplete. Ask the person who shared it to send it again.</p></div>'; }
+  const token = location.hash.slice(1);
+  if (!token || token.length > 20000 || !('DecompressionStream' in window)) return fail();
+  let p;
+  try {
+    let b64 = token.replace(/-/g, '+').replace(/_/g, '/');
+    while (b64.length % 4) b64 += '=';
+    const bytes = Uint8Array.from(atob(b64), c => c.charCodeAt(0));
+    const stream = new Blob([bytes]).stream().pipeThrough(new DecompressionStream('deflate-raw'));
+    p = JSON.parse(await new Response(stream).text());
+    if (p.v !== 1 || !p.n) return fail();
+  } catch (e) { return fail(); }
+
+  const kefir = p.c === 'Water Kefir';
+  const phases = {1: 'Base Ferment (F1)', 2: 'Infusion (F2)', 3: 'Carbonation (F3)'};
+  const fmt = n => (Math.round(n * 10) / 10).toString();
+  const days = d => `${fmt(d)} ${d === 1 ? 'day' : 'days'}`;
+  const profiles = kefir
+    ? {sweet:'Sweet', balanced:'Balanced', tart:'Crisp', punchy:'Bubbly', delicate:'Mellow'}
+    : {sweet:'Sweet', balanced:'Balanced', tart:'Tart', punchy:'Punchy', delicate:'Delicate'};
+
+  let groups = {1: [], 2: [], 3: []};
+  for (const s of (p.s || [])) (groups[s.forPhase || 1] || groups[1]).push(s);
+  let ing = '';
+  for (const k of [1, 2, 3]) {
+    if (!groups[k].length) continue;
+    ing += `<h3>${phases[k]}</h3><table>` + groups[k].map(s =>
+      `<tr><td>${esc(s.name)}${s.isOptional ? ' <span class="muted">(optional)</span>' : ''}</td><td class="r">${fmt(s.amountPerLiter)} ${esc(s.unit)}</td></tr>`
+    ).join('') + '</table>';
+  }
+
+  let plan = '';
+  if (p.p) {
+    const rows = [];
+    const prof = p.p.flavorProfileRaw && profiles[p.p.flavorProfileRaw.toLowerCase()];
+    if (prof) rows.push(['Taste target', prof]);
+    if (p.p.bottleCarb) rows.push(['Carbonated in the bottle', 'Yes']);
+    if (p.p.f1Days) rows.push([phases[1], days(p.p.f1Days)]);
+    if (p.p.f2Days) rows.push([phases[2], days(p.p.f2Days)]);
+    if (p.p.f3Days) rows.push([phases[3], days(p.p.f3Days)]);
+    if (rows.length) plan = `<div class="card"><h2 style="margin-top:0">How it was brewed</h2><table>${rows.map(r => `<tr><td>${esc(r[0])}</td><td class="r">${esc(r[1])}</td></tr>`).join('')}</table><p class="muted" style="font-size:14px">Timings are shown at 20 °C (68 °F). Fizzy adjusts them to your room.</p></div>`;
+  }
+
+  document.title = `${p.n} · Fizzy`;
+  root.innerHTML = `
+    <div class="card">
+      <span class="badge ${kefir ? 'kef' : 'kom'}">${kefir ? 'WATER KEFIR' : 'KOMBUCHA'}</span>
+      <h1>${esc(p.n)}</h1>
+      ${p.d ? `<p>${esc(p.d)}</p>` : ''}
+      ${(p.t && p.t.length) ? `<div class="tags">${p.t.map(t => `<span>${esc(t)}</span>`).join('')}</div>` : ''}
+    </div>
+    <div class="card"><h2 style="margin-top:0">Ingredients <span class="muted" style="font-weight:400;font-size:15px">per liter</span></h2>${ing || '<p class="muted">No ingredients listed.</p>'}</div>
+    ${plan}
+    <div class="card"><strong>Have Fizzy?</strong>
+      <p class="muted" style="margin:6px 0 0">On an iPhone with Fizzy installed, tapping this link in Messages, Mail or Notes opens the recipe straight in the app, where you can save it or start a brew.</p>
+      <p class="muted" style="margin:10px 0 0">Fizzy is coming soon to the App Store.</p></div>`;
+})();
+</script>
+</body></html>

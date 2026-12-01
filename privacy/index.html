@@ -1,0 +1,110 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8">
+<meta property="og:site_name" content="Fizzy">
+<meta property="og:title" content="Fizzy Privacy Policy">
+<meta property="og:description" content="Temperature-aware brewing for kombucha and water kefir.">
+<meta property="og:image" content="https://studio-echo.github.io/og.png">
+<meta property="og:image:width" content="1200"><meta property="og:image:height" content="630">
+<meta property="og:url" content="https://studio-echo.github.io/privacy/">
+<meta property="og:type" content="website">
+<link rel="icon" href="/icon.png"><link rel="apple-touch-icon" href="/icon.png">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="referrer" content="no-referrer">
+<title>Fizzy Privacy Policy</title>
+<style>
+:root{--bg:#FAF5EF;--card:#FFFFFF;--text:#2A180A;--muted:#70707A;--amber:#F0791F;--kom:#E0607E;--kef:#3E8ED0}
+@media (prefers-color-scheme:dark){:root{--bg:#1E0F06;--card:#422B19;--text:#F5E1CC;--muted:#B6A290;--amber:#FF9040}}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--text);font:17px/1.5 -apple-system,BlinkMacSystemFont,"Helvetica Neue",Arial,sans-serif;-webkit-text-size-adjust:100%}
+main{max-width:640px;margin:0 auto;padding:32px 16px 64px}
+.brand{display:flex;align-items:center;gap:8px;font-weight:700;color:var(--amber);text-decoration:none;font-size:20px;margin-bottom:24px}
+.card{background:var(--card);border-radius:16px;padding:20px;margin:16px 0;box-shadow:0 2px 12px rgba(0,0,0,.06)}
+h1{font-size:30px;line-height:1.2;margin:8px 0}
+h2{font-size:20px;margin:28px 0 8px}
+h3{font-size:17px;margin:20px 0 6px}
+.muted{color:var(--muted)}
+.badge{display:inline-block;font-size:12px;font-weight:700;padding:3px 8px;border-radius:8px;color:#fff;background:var(--amber)}
+.badge.kom{background:var(--kom)} .badge.kef{background:var(--kef)}
+.tags span{display:inline-block;font-size:13px;padding:3px 10px;border-radius:12px;border:1px solid var(--muted);color:var(--muted);margin:4px 4px 0 0}
+table{width:100%;border-collapse:collapse} td{padding:8px 0;border-bottom:1px solid rgba(128,128,128,.2)} td.r{text-align:right;font-variant-numeric:tabular-nums;color:var(--amber);font-weight:600;white-space:nowrap;padding-left:12px}
+tr:last-child td{border-bottom:none}
+a{color:var(--amber)}
+.btn{display:block;text-align:center;background:var(--amber);color:#fff;text-decoration:none;font-weight:700;padding:14px;border-radius:999px;margin-top:12px}
+hr{border:none;border-top:1px solid rgba(128,128,128,.25);margin:24px 0}
+footer{margin-top:40px;font-size:14px;color:var(--muted);text-align:center}
+</style></head>
+<body><main>
+<a class="brand" href="/"><svg width="22" height="22" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2.5c-.4 0-.7.2-.9.5C9.4 5.4 5 11.2 5 15a7 7 0 0 0 14 0c0-3.8-4.4-9.6-6.1-12-.2-.3-.5-.5-.9-.5z"/></svg> Fizzy</a>
+<div class="card"><h1>Privacy Policy</h1>
+<p><strong>Last updated:</strong> November 30, 2026</p>
+<p>Fizzy is a fermentation tracking app for kombucha and water kefir. This policy explains what data Fizzy collects, how it is used, and your choices.</p>
+<hr>
+<h2>1. Data You Create</h2>
+<p>Fizzy stores the brewing data you create, batch names, phases, ingredients, measurements, tasting notes, photos, and recipes, locally on your device using Apple's SwiftData framework. This data never leaves your device unless you turn on Community (see below) or use iCloud device backup.</p>
+<h3>Sharing a recipe link</h3>
+<p>When you tap Share on a recipe, Fizzy creates a link to the Fizzy website (studio-echo.github.io) that carries the recipe itself (its name, description, tags, ingredients and amounts, and brewing plan). Nothing is uploaded or published: the link is only sent where you choose to send it. The recipe sits in the part of the link after the "#" sign, which web browsers never send to the website, so the website never receives it. The website is a simple static page hosted on GitHub Pages; like any website, GitHub may log basic technical information such as your IP address when the page is opened, under <a href="https://docs.github.com/site-policy/privacy-policies/github-general-privacy-statement">GitHub's Privacy Statement</a>.</p>
+<hr>
+<h2>2. Weather and Location</h2>
+<p>Fizzy uses Apple's WeatherKit to estimate the ambient temperature where you brew, so fermentation timing can adjust to real conditions. This requires your device's coarse location, which is used only to request a weather reading and is not stored by Fizzy. WeatherKit requests are processed by Apple and subject to <a href="https://www.apple.com/legal/privacy/">Apple's Privacy Policy</a>.</p>
+<hr>
+<h2>3. Notifications</h2>
+<p>Fizzy schedules local notifications on your device to remind you when a fermentation phase is ready or due for a check. These are scheduled and delivered entirely on-device and are never sent to Fizzy or anyone else.</p>
+<hr>
+<h2>4. Community (Off by Default)</h2>
+<p>Community is an optional feature for sharing and browsing recipes with other Fizzy users. <strong>It is off by default.</strong> You turn it on yourself, in Settings, and agree to the community rules before anything is shared.</p>
+<h3>What happens when you turn Community on</h3>
+<p>Fizzy identifies you to Apple's CloudKit using your iCloud account, through an anonymous CloudKit user record ID. Fizzy never sees your Apple ID, your email address, or your real name through this process.</p>
+<p>When Community is on, you can choose to:</p>
+<ul>
+<li><strong>Claim a username.</strong> This is a public handle other Community users will see. It does not have to match your real name.</li>
+<li><strong>Publish a recipe.</strong> A published recipe is stored in Apple's CloudKit public database and is visible to any other Fizzy user with Community turned on. A published recipe can include its name, description, tags, ingredients and amounts, your chosen taste profile, and the username you published it as.</li>
+<li><strong>Rate and tag other people's recipes.</strong> Your star rating and any "what did you taste" chips you pick are stored in CloudKit, linked to your anonymous CloudKit user ID, so each person can rate a given recipe once.</li>
+<li><strong>Enter and vote in Community Events.</strong> If you enter a recipe into a Community Event, or cast a vote on someone else's entry, that entry or vote is stored in CloudKit the same way, under your anonymous CloudKit user ID.</li>
+<li><strong>Report a recipe.</strong> If you report a recipe, your report (the recipe and the reason you chose) is stored in CloudKit so it can be reviewed. The recipe is hidden on your own device immediately, regardless of what happens with the report afterward.</li>
+</ul>
+<h3>What other Community users can see</h3>
+<p>Other users with Community turned on can see: your published recipes and their ingredients, the username you published under, your recipe ratings and taste tags (as part of each recipe's aggregate score, not attributed to you by name), and your entries and public standing in Community Events. They cannot see your Apple ID, your email address, your batch history, or anything you have not explicitly published or submitted.</p>
+<h3>Hiding and blocking</h3>
+<p>You can hide a recipe you no longer want to see, or block another user's recipes from appearing for you. These choices are stored only on your own device and are not shared with anyone.</p>
+<h3>Reports and moderation</h3>
+<p>Reports are reviewed as part of keeping Community safe and on-topic. If enough different people report the same recipe, it is automatically hidden for everyone while it is looked at. Fizzy may remove recipes, usernames, or Community access that break the community rules.</p>
+<h3>Push notifications for events</h3>
+<p>If Community is on, Fizzy registers with Apple's push notification service so it can alert you when a new Community Event starts. This uses Apple's standard push infrastructure and carries no personal data beyond what is needed to deliver the notification to your device.</p>
+<hr>
+<h2>5. Data We Do Not Collect</h2>
+<ul>
+<li>We do not collect analytics or usage data.</li>
+<li>We do not use advertising identifiers or tracking pixels.</li>
+<li>We do not use any third-party analytics or advertising SDK.</li>
+<li>Crash reporting is built but not active in the version of Fizzy you are using: it is wired to Firebase Crashlytics in code, but that integration is disabled and nothing is sent anywhere. In a debug build only, errors are printed to the developer's own local console, never transmitted.</li>
+<li>We do not sell, rent, or share your data with any third party.</li>
+<li>We do not create Fizzy accounts. Community identity is handled entirely through your existing iCloud account, as described above.</li>
+</ul>
+<hr>
+<h2>6. Where Your Data Lives</h2>
+<p>All brewing data you create in Fizzy stays on your device. If you have iCloud device backup enabled, Apple may back it up as part of your normal device backup, which is controlled by your iCloud settings, not by Fizzy. Exported backup files (Settings → Backup &amp; Restore) are saved wherever you choose to put them and are not sent to Fizzy.</p>
+<p>If you turn Community on, the data described in section 4 is stored in Apple's CloudKit public database, tied to your iCloud account through an anonymous CloudKit user record ID. No data is ever sent to Fizzy's own servers, because Fizzy does not operate any servers. The Fizzy website is a static page hosted by GitHub and does not collect or store anything.</p>
+<hr>
+<h2>7. Removing Your Data</h2>
+<p><strong>Your brewing data:</strong></p>
+<ul>
+<li><strong>Individual batches or recipes:</strong> swipe to delete, or use the delete option inside the item.</li>
+<li><strong>All data:</strong> Fizzy has no single "delete everything" button. Deleting the app removes all locally stored brewing data from your device. If you used Community, use Delete My Community Data first (below), because that data is stored in CloudKit, not on your device.</li>
+</ul>
+<p><strong>Your Community data:</strong></p>
+<ul>
+<li><strong>Unpublish a recipe:</strong> open your recipe and turn off Share Publicly. This removes it from the public database.</li>
+<li><strong>Release your username:</strong> Settings → Community → Release Username. This frees the username for someone else to claim and removes your profile record.</li>
+<li><strong>All your Community data:</strong> Settings → Community → Delete My Community Data removes your published recipes, the ratings and taste tags you gave, your Community Event entries and votes, and your username, then turns Community off. Reports you filed are kept so moderation can finish its review; contact us if you want them removed too.</li>
+</ul>
+<hr>
+<h2>8. Children's Privacy</h2>
+<p>Fizzy is not directed at children under 13. We do not knowingly collect data from children.</p>
+<hr>
+<h2>9. Changes to This Policy</h2>
+<p>If this policy changes materially, the updated version will be posted in the App Store listing and within the app, with a new "Last updated" date above.</p>
+<hr>
+<h2>10. Contact</h2>
+<p>Questions about this policy, or about Community moderation and data removal? Reach out at <strong>thefizzyapp@gmail.com</strong>.</p></div>
+<footer>Fizzy, temperature-aware timing for kombucha and water kefir. <a href="/privacy/">Privacy Policy</a></footer>
+</main></body></html>

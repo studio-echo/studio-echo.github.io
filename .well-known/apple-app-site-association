@@ -1,0 +1,21 @@
+{
+  "applinks": {
+    "details": [
+      {
+        "appIDs": [
+          "WBTH4LF4VZ.com.fizzy.app"
+        ],
+        "components": [
+          {
+            "/": "/recipe/*",
+            "comment": "Fizzy recipe share links"
+          },
+          {
+            "/": "/recipe",
+            "comment": "Fizzy recipe share links"
+          }
+        ]
+      }
+    ]
+  }
+}
